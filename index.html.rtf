@@ -1,0 +1,129 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="vi">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>H\uc0\u7879  Th\u7889 ng Ph\'e2n T\'edch Kh\'ed M\'e1u \u272 \u7897 ng M\u7841 ch (ABG Pro)</title>\
+    <style>\
+        :root \{\
+            --primary: #2c3e50;\
+            --secondary: #e74c3c;\
+            --success: #27ae60;\
+            --bg: #f4f7f6;\
+        \}\
+        body \{ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--primary); line-height: 1.6; padding: 20px; \}\
+        .container \{ max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); \}\
+        h1, h2 \{ text-align: center; color: var(--primary); \}\
+        .input-group \{ display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; \}\
+        .input-box \{ display: flex; flex-direction: column; \}\
+        label \{ font-weight: bold; margin-bottom: 5px; font-size: 0.9em; \}\
+        input \{ padding: 12px; border: 2px solid #ddd; border-radius: 6px; outline: none; transition: 0.3s; \}\
+        input:focus \{ border-color: var(--success); \}\
+        button \{ width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 6px; font-size: 1.1em; cursor: pointer; transition: 0.3s; \}\
+        button:hover \{ background: #34495e; \}\
+        #result-area \{ margin-top: 30px; display: none; padding: 20px; border-left: 5px solid var(--success); background: #f9f9f9; \}\
+        .diagnosis \{ font-size: 1.5em; color: var(--secondary); margin-bottom: 10px; font-weight: bold; \}\
+        .details \{ background: #fff; padding: 15px; border-radius: 5px; border: 1px solid #eee; margin-top: 10px; \}\
+        .treatment \{ color: #2980b9; font-weight: bold; margin-top: 15px; \}\
+    </style>\
+</head>\
+<body>\
+\
+<div class="container">\
+    <h1>Ph\'e2n T\'edch Kh\'ed M\'e1u & X\uc0\u7917  Tr\'ed</h1>\
+    <p style="text-align: center; color: #666;">Nh\uc0\u7853 p c\'e1c ch\u7881  s\u7889  c\u7853 n l\'e2m s\'e0ng \u273 \u7875  nh\u7853 n ch\u7849 n \u273 o\'e1n v\'e0 h\u432 \u7899 ng \u273 i\u7873 u tr\u7883 .</p>\
+    \
+    <div class="input-group">\
+        <div class="input-box">\
+            <label>pH (7.35 - 7.45)</label>\
+            <input type="number" id="ph" step="0.01" placeholder="V\'ed d\uc0\u7909 : 7.25">\
+        </div>\
+        <div class="input-box">\
+            <label>PaCO2 (35 - 45 mmHg)</label>\
+            <input type="number" id="paco2" placeholder="V\'ed d\uc0\u7909 : 55">\
+        </div>\
+        <div class="input-box">\
+            <label>HCO3- (22 - 26 mmol/L)</label>\
+            <input type="number" id="hco3" placeholder="V\'ed d\uc0\u7909 : 18">\
+        </div>\
+        <div class="input-box">\
+            <label>Na+ (T\'f9y ch\uc0\u7885 n - \u273 \u7875  t\'ednh AG)</label>\
+            <input type="number" id="na" placeholder="V\'ed d\uc0\u7909 : 140">\
+        </div>\
+    </div>\
+\
+    <button onclick="analyzeABG()">PH\'c2N T\'cdCH K\uc0\u7870 T QU\u7842 </button>\
+\
+    <div id="result-area">\
+        <div id="diagText" class="diagnosis"></div>\
+        <div id="logicText" class="details"></div>\
+        <div id="treatText" class="treatment"></div>\
+    </div>\
+</div>\
+\
+<script>\
+function analyzeABG() \{\
+    const ph = parseFloat(document.getElementById('ph').value);\
+    const paco2 = parseFloat(document.getElementById('paco2').value);\
+    const hco3 = parseFloat(document.getElementById('hco3').value);\
+    const na = parseFloat(document.getElementById('na').value);\
+\
+    if (isNaN(ph) || isNaN(paco2) || isNaN(hco3)) \{\
+        alert("Vui l\'f2ng nh\uc0\u7853 p \u273 \u7847 y \u273 \u7911  pH, PaCO2 v\'e0 HCO3-");\
+        return;\
+    \}\
+\
+    let diagnosis = "";\
+    let logic = "";\
+    let treatment = "";\
+    document.getElementById('result-area').style.display = "block";\
+\
+    // 1. X\'e1c \uc0\u273 \u7883 nh r\u7889 i lo\u7841 n ti\'ean ph\'e1t\
+    if (ph < 7.35) \{\
+        if (paco2 > 45) \{\
+            diagnosis = "TOAN H\'d4 H\uc0\u7844 P";\
+            logic = "Nguy\'ean nh\'e2n: Gi\uc0\u7843 m th\'f4ng kh\'ed (COPD, suy h\'f4 h\u7845 p, li\u7879 t c\u417 ).";\
+            treatment = "X\uc0\u7917  tr\'ed: Th\'f4ng kh\'ed h\u7895  tr\u7907  (BiPAP/N\u7897 i kh\'ed qu\u7843 n), h\'fat \u273 \u7901 m, gi\'e3n ph\u7871  qu\u7843 n.";\
+        \} else if (hco3 < 22) \{\
+            diagnosis = "TOAN CHUY\uc0\u7874 N H\'d3A";\
+            let winter = (1.5 * hco3 + 8).toFixed(1);\
+            logic = `Nguy\'ean nh\'e2n: S\uc0\u7889 c, nhi\u7877 m toan Ceton, suy th\u7853 n. <br> D\u7921  \u273 o\'e1n PaCO2 b\'f9 tr\u7915  (Winter): $\{winter\} mmHg.`;\
+            if (paco2 > parseFloat(winter) + 2) logic += " (K\'e8m Toan h\'f4 h\uc0\u7845 p)";\
+            treatment = "X\uc0\u7917  tr\'ed: \u272 i\u7873 u tr\u7883  nguy\'ean nh\'e2n (Insulin, b\'f9 d\u7883 ch). C\'e2n nh\u7855 c Bicarbonate n\u7871 u pH < 7.1.";\
+            \
+            if (!isNaN(na)) \{\
+                let ag = na - (105 + hco3); // Gi\uc0\u7843  \u273 \u7883 nh Cl- = 105\
+                logic += `<br>Anion Gap \uc0\u432 \u7899 c t\'ednh: $\{ag.toFixed(1)\} (B\'ecnh th\u432 \u7901 ng ~12).`;\
+            \}\
+        \}\
+    \} else if (ph > 7.45) \{\
+        if (paco2 < 35) \{\
+            diagnosis = "KI\uc0\u7872 M H\'d4 H\u7844 P";\
+            logic = "Nguy\'ean nh\'e2n: T\uc0\u259 ng th\'f4ng kh\'ed (\u273 au, lo \'e2u, s\u7889 t cao).";\
+            treatment = "X\uc0\u7917  tr\'ed: Tr\u7845 n an b\u7879 nh nh\'e2n, th\u7903  ch\u7853 m, th\u7903  v\'e0o t\'fai gi\u7845 y n\u7871 u do t\'e2m l\'fd.";\
+        \} else if (hco3 > 26) \{\
+            diagnosis = "KI\uc0\u7872 M CHUY\u7874 N H\'d3A";\
+            logic = "Nguy\'ean nh\'e2n: M\uc0\u7845 t d\u7883 ch (n\'f4n m\u7917 a), h\u7841  Kali, d\'f9ng l\u7907 i ti\u7875 u.";\
+            treatment = "X\uc0\u7917  tr\'ed: Truy\u7873 n NaCl 0.9%, b\'f9 Kali, ng\u7915 ng thu\u7889 c l\u7907 i ti\u7875 u.";\
+        \}\
+    \} else \{\
+        diagnosis = "TRONG GI\uc0\u7898 I H\u7840 N B\'ccNH TH\u431 \u7900 NG / C\'d3 B\'d9 TR\u7914 ";\
+        logic = "C\uc0\u7847 n ki\u7875 m tra th\'eam c\'e1c ch\u7881  s\u7889  l\'e2m s\'e0ng kh\'e1c.";\
+        treatment = "Theo d\'f5i s\'e1t d\uc0\u7845 u hi\u7879 u sinh t\u7891 n.";\
+    \}\
+\
+    document.getElementById('diagText').innerHTML = "Ch\uc0\u7849 n \u273 o\'e1n: " + diagnosis;\
+    document.getElementById('logicText').innerHTML = logic;\
+    document.getElementById('treatText').innerHTML = treatment;\
+\}\
+</script>\
+\
+</body>\
+</html>}
